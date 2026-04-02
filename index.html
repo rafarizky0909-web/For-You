@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+            color: white;
+        }
+
+        /* BACKGROUND */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 30%, #ff0080, transparent),
+                radial-gradient(circle at 80% 70%, #8000ff, transparent),
+                radial-gradient(circle at 50% 50%, #ff4da6, transparent);
+            animation: moveBg 20s linear infinite;
+            opacity: .35;
+            z-index: -2;
+        }
+
+        @keyframes moveBg {
+            0% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(-25%, -25%)
+            }
+
+            100% {
+                transform: translate(0, 0)
+            }
+        }
+
+        /* GLOW */
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ff4da6, transparent);
+            filter: blur(120px);
+            animation: glowMove 10s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes glowMove {
+            from {
+                transform: translate(-100px, -100px)
+            }
+
+            to {
+                transform: translate(100px, 100px)
+            }
+        }
+
+        /* SLIDE */
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px 120px;
+            /* ruang tombol */
+            opacity: 0;
+            transform: translateX(50px) scale(1.1);
+            filter: blur(10px);
+            transition: 1s;
+        }
+
+        .active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            filter: blur(0);
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ff8bdc;
+            margin-bottom: 15px;
+        }
+
+        /* TEXT BOX (FIX UTAMA) */
+        .text-box {
+            max-width: 90%;
+            max-height: 50vh;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        p {
+            line-height: 1.8;
+            opacity: .9;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        /* SCROLL STYLE */
+        .text-box::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .text-box::-webkit-scrollbar-thumb {
+            background: #ff4da6;
+            border-radius: 10px;
+        }
+
+        /* BUTTON NAV */
+        .nav {
+            position: absolute;
+            bottom: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .btn {
+            position: relative;
+            z-index: 30;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff4fd8, #9b5cff);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 150, .6);
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* DOT */
+        .dots {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            display: inline-block;
+            margin: 5px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .dot.active {
+            background: #ff4da6;
+        }
+
+        /* HEART */
+        .heart {
+            position: absolute;
+            font-size: 18px;
+            animation: float 4s linear forwards;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(.5)
+            }
+
+            30% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) scale(2)
+            }
+        }
+
+        /* SPARKLE */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: pink;
+            border-radius: 50%;
+            animation: explode .6s forwards;
+        }
+
+        @keyframes explode {
+            to {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow"></div>
+
+    <!-- MUSIC -->
+    <audio autoplay loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+    </audio>
+
+    <div class="container">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <h1 id="namaText"></h1>
+            <div class="text-box">
+                <p>
+                    I made this just for you…
+                    because you are someone really special in my life.
+                <p>Hari Sabtu, Tanggal 04 April 2026</p>
+                <p>“Hari ini… mungkin hari yang sudah lama kamu tunggu.
+                    Hari di mana dunia kembali mengingat bahwa seseorang seindah kamu pernah dilahirkan.
+                    Semoga di usia yang baru ini, kamu semakin dekat dengan segala hal baik yang kamu harapkan. Semoga
+                    hatimu tetap tenang, langkahmu tetap terarah, dan senyummu tidak pernah hilang.
+                    Karena bagi sebagian orang, kamu adalah alasan untuk tersenyum—dan bagiku, kamu adalah salah satu
+                    yang paling berarti.</p>
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <h1>Harapan Dari Aku</h1>
+            <div class="text-box">
+                <p>
+                    Semoga hari ini penuh dengan tawa, cinta, dan kebahagiaan. Tidak hanya hari ini, namun hari-hari
+                    selanjutnya(*^▽^*)┛💕
+
+                    Semoga kamu dipanjangkan umurnya, selalu diberi kesehatan, dilimpahkan rezekinya dan berkah
+                    kehidupannya, serta Allah mentakdirkan kita untuk menjadi pasangan yang sakinah, mawadah,
+                    warahmah😘🥰.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h1>Sedikit Dari Aku, Semoga kena, hehe😋 ✨</h1>
+            <div class="text-box">
+                <p>“Di antara riuhnya dunia, kamu adalah tenang yang diam-diam aku rindukan. Bukan hanya karena parasmu
+                    yang indah bagai bidadari, tapi karena ada cahaya lembut dalam hatimu—yang tak semua orang mampu
+                    miliki.
+                    Kamu berjalan tanpa banyak suara, namun jejakmu penuh makna. Dalam rajinmu yang sederhana, ada
+                    ketulusan yang tak dibuat-buat. Dalam shalehahmu, ada doa-doa yang terasa hidup, mengalir perlahan,
+                    menenangkan siapa saja yang mendekat.
+                    Kamu seperti mutiara yang dipeluk kedalaman—tak mudah terlihat, tapi begitu berharga bagi yang
+                    benar-benar mencari. Menyejukkan mata, meredakan resah, dan tanpa sadar mengajarkan bahwa keindahan
+                    sejati tak pernah perlu berisik untuk diakui.
+                    Dan aku… hanyalah seseorang yang diam-diam belajar mengagumimu dengan cara yang paling
+                    sederhana—menyebut namamu dalam doa, tanpa memaksa takdir, tanpa tergesa meminta.
+                    Karena ada perasaan yang tak perlu dimiliki untuk tetap berarti.
+                    Ada cinta yang cukup tumbuh dalam diam… namun tetap utuh, dan tak pernah benar-benar pergi.” ✨</p>
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+            <h1>Sedikit Nasehat Dari Aku</h1>
+            <div class="text-box">
+                <p>
+                    Sama aku cuman mau ngingetin kamu aja, jangan sampe kamu lupakan Allah, jangan sampe kamu
+                    meninggalkan ibadah, jangan sampe kamu telat makan, jaga kesehatan, jangan sampe lupain aku, jangan
+                    pernah kesel sama aku, jangan benci aku, pokoknya kamu jaga pertemanan kamu juga disana, kalo ada
+                    masalah cerita aja ke siapapun yang kamu bisa percaya orangnya, dijaga pola makannya, jangan jajan
+                    terus, makan yang bagus-bagus, jangan makan makanan yang gak sehat, diatur juga pola tidurnya,
+                    jangan kemaleman, belajarnya yang rajin, kalo ada temen yang minta tolong, bantuin, saling negor
+                    ketemen ataupun ke pengajar disana, banyak-banyak berdoa, rajinin lagi tilawah Al-Qur'annya, jangan
+                    bikin guru sama temen kamu jengkel sama kamu, jangan sampe overthinking, pokoknya kamu gak boleh
+                    mikirin yang aneh-aneh, pikiran kamu jernih aja gak usah traveling. Sama kalo kamu kangen sama aku,
+                    doain aja aku, InsyaAllah akan terobati kok kangennya, aku juga bakalan doain kamu kok, kita gak tau
+                    apakah akan bertemu lagi, kita gak tau apakah bisa ngobrol lagi, pokoknya kejadian yang
+                    kemarin-kemarin jangan terlalu dipikirin. Aku cuman mau hubungan kita ini masih bisa berlanjut
+                    sampai kita meninggal, alias menjadi suami dan istri, dan membangun rumah tangga bersama
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+            <h1>Ke sini deh sebentar, deketin badan kamu ke Handphone mu 🤗</h1>
+            <div class="text-box">
+                <p>Aku tahu, kamu butuh pelukan, mungkin buat saat ini kita hanya bisa lewat HP terlebih dahulu, tapi
+                    aku yakin suatu hari nanti kita bisa bertatap langsung 💞
+                <p>Jadi, mau peluk gak???😊🤗</p>
+                </p>
+            </div>
+            <button class="btn" onclick="hug()">PELUKAN VIRTUAL, HEHE 💖</button>
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+            <h1>One last From Me...</h1>
+            <div class="text-box">
+                <p>
+                    Sayang...
+                    Makasih ya, buat semua perhatian, waktu, dan rasa sayang kamu selama ini. Makasih juga udah sabar
+                    banget ngadepin aku, meskipun aku masih sering salah, masih banyak omongan yang nggak aku tepati,
+                    dan kadang malah bikin kamu repot. Aku minta maaf ya kalau sikap aku belum selalu sebaik yang kamu
+                    pantas dapatkan.
+                    Kamu tuh, buat aku, udah lebih dari cukup. Kamu sosok yang paling sempurna dengan segala kekurangan
+                    dan caramu sendiri. Jadi jangan pernah mikir aneh-aneh ya, jangan takut aku bakal ninggalin atau
+                    selingkuh. Aku nggak ke mana-mana, kok.
+                    Kita jaga hubungan ini sama-sama ya. Jodoh dan takdir memang di tangan Tuhan, tapi usaha untuk
+                    mempertahankan tetap ada di tangan kita—lewat doa, komunikasi, dan niat yang sama-sama dijaga. Kalau
+                    nanti ada pertengkaran, beda pendapat, atau ribut karena hal sepele, itu wajar. Namanya juga dua
+                    kepala dengan dua cara pikir, pasti ada gesekannya. Tapi jangan gampang pakai kata pergi ya. Semua
+                    masalah bisa kita bicarakan baik-baik, kita cari solusinya bareng-bareng, selama itu bukan hal yang
+                    melewati batas.
+                    Kasih kita ruang untuk saling memahami, apalagi di fase yang kadang terasa berat ini. Yang penting,
+                    kita tetap saling pegang dan mempertahankan apa yang sudah kita bangun, karena memulai dari nol itu
+                    nggak mudah. Kamu tetap di hati aku kok, kamu dapet ruang di hati aku, aku juga mau minta maaf kalo
+                    memang aku ada salah ke kamu, mungkin dari candaan yang berlebihan, atau apapun itu, aku juga maafin
+                    kamu kok, aku maafin segala kesalahan kamu ke aku, aku cuman mau kita bisa bertahan sampai akhir
+                    hayat, bukan sekedar kenal, tetapi saling memiliki, saling support satu sama lain, membangun rumah
+                    tangga bersama, aku juga gak mau kejadian buruk yang kemarin-kemarin terjadi lagi.
+                    Pokoknya aku bakalan inget kamu kok.
+                <p>Oh iya, sama kalo kamu mau cerita tentang aku ke teman-teman kamu aku bolehin kok, asal jangan berlebihan aja, jangan sampe kesebar banget, jangan sampe umi sama abi tau, jangan sampe pengajar di sana tau. Dan kalo kamu mau tahu, ini aku sedikit cerita aja ya. Sebenernya, semenjak kamu hilang gak ada kabar itu, aku tuh sumpah, kepikiran kamu mulu, entah kenapa ya, kadang pun pas aku lagi ada kegiatan, suka kepikiran gitu, bahkan pas aku liat makanan kesukaan kamu aja tuh ya (Eskrim), aku langsung kepikiran lhoo, dan dibeberapa jam tidur aku, aku mimpiin kamu terus, asli ini gak bohong sumpah, pokoknya random deh mimpinya, tapi disitu ada kamu di samping aku. Dan pas awal kamu gak ada kabar, hari Ahad sama Senin, aku hampir nangis lhoo bebb, ya....saking aku kepikiran kamu sampe segitunya, hehe. Mungkin agak lucu sih, tapi baginilah aku, sekalinya udah sayang sama orang, orang itu beneran aku sayang banget sebener-benernya. Jadi aku cuman mau kamu jangan sampe ngekhianatin aku, jangan sampe menduain aku, kalo kamu ada masalah, cerita aja.</p>
+                <p>Mungkin itu aja deh dari aku, sama aku mau minta maaf yaaa....mungkin sampai saat ini aku masih belum bisa ngasih yang maksimal buat kamu, maaf aku belum bisa menuhin semua yang kamu mau. Tapi aku yakin seyakin-yakinnya, bahwa suatu saat nanti kita akan bahagia bersama🥰💕</p>
+                <p>Just Last From Me, Makasih udah mau baca, sekian.</p>
+                <p>Assalamualaikum Warahmatullahi Wabarakatuh</p>
+                <p>Salam Hangat Dan Cinta Yang Sangat Dalam, Rafa Rizky Al Haffizh</p>
+                <p>Untuk Calon Bundanya Anak-Anak~~~///(^v^)\\\~~~</p>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAV -->
+    <div class="nav">
+        <button class="btn" onclick="prev()">⬅ Back</button>
+        <button class="btn" onclick="next()">Next ➡</button>
+    </div>
+
+    <!-- DOT -->
+    <div class="dots" id="dots"></div>
+
+    <script>
+        const nama = "Nur Syahidah (Penguin Ku 🐧😘)"; // GANTI NAMA 💖
+
+        let slides = document.querySelectorAll(".slide");
+        let index = 0;
+
+        /* DOT */
+        let dotsContainer = document.getElementById("dots");
+        slides.forEach((_, i) => {
+            let d = document.createElement("span");
+            d.className = "dot";
+            if (i === 0) d.classList.add("active");
+            dotsContainer.appendChild(d);
+        });
+        let dots = document.querySelectorAll(".dot");
+
+        /* NEXT */
+        function next() {
+            if (index < slides.length - 1) {
+                slides[index].classList.remove("active");
+                dots[index].classList.remove("active");
+                index++;
+                slides[index].classList.add("active");
+                dots[index].classList.add("active");
+            }
+        }
+
+        /* PREV */
+        function prev() {
+            if (index > 0) {
+                slides[index].classList.remove("active");
+                dots[index].classList.remove("active");
+                index--;
+                slides[index].classList.add("active");
+                dots[index].classList.add("active");
+            }
+        }
+
+        /* SWIPE */
+        let startX = 0;
+        document.addEventListener("touchstart", e => {
+            startX = e.touches[0].clientX;
+        });
+        document.addEventListener("touchend", e => {
+            let endX = e.changedTouches[0].clientX;
+            if (startX - endX > 50) next();
+            if (endX - startX > 50) prev();
+        });
+
+        /* TYPING */
+        function typeName(text) {
+            let i = 0;
+            let el = document.getElementById("namaText");
+            el.innerHTML = "";
+            function typing() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, 80);
+                }
+            }
+            typing();
+        }
+
+        window.onload = () => {
+            typeName("For you, " + nama + " 💖");
+        };
+
+        /* HUG EFFECT */
+        function hug() {
+            for (let i = 0; i < 100; i++) {
+                let h = document.createElement("div");
+                h.className = "heart";
+                h.innerHTML = ["💖", "💗", "💞", "💕"][Math.floor(Math.random() * 4)];
+                h.style.left = Math.random() * 100 + "%";
+                h.style.bottom = "0px";
+                h.style.fontSize = (Math.random() * 20 + 16) + "px";
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 4000);
+            }
+        }
+
+        /* SPARKLE */
+        document.addEventListener("click", e => {
+            if (e.target.classList.contains("btn")) return;
+
+            for (let i = 0; i < 8; i++) {
+                let s = document.createElement("div");
+                s.className = "sparkle";
+                s.style.left = e.clientX + "px";
+                s.style.top = e.clientY + "px";
+                s.style.setProperty('--x', (Math.random() * 100 - 50) + 'px');
+                s.style.setProperty('--y', (Math.random() * 100 - 50) + 'px');
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 600);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
